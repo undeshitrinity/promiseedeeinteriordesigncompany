@@ -3,478 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Promiseedee Interior Design - Luxury E-Commerce & Services</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Promiseedee Interior Design</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#fff7ed',
-                            100: '#ffedd5',
-                            500: '#ff6b00',
-                            600: '#e65100',
-                            700: '#c2410c',
-                        },
-                        charcoal: '#1a1a1a',
-                        softbg: '#f8f9fa'
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    }
-                }
-            }
-        }
+        tailwind.config={theme:{extend:{colors:{brand:{50:'#fff7ed',100:'#ffedd5',400:'#fb923c',500:'#f97316',600:'#ea580c',700:'#c2410c'},charcoal:'#1a1a1a',softbg:'#f8f9fa'},fontFamily:{sans:['"Plus Jakarta Sans"','sans-serif']}}}};
     </script>
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #ffffff;
-            color: #1a1a1a;
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #ff6b00;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #e65100;
-        }
-        .bg-pattern {
-            background-image: radial-gradient(#ff6b00 0.5px, transparent 0.5px);
-            background-size: 24px 24px;
-            opacity: 0.05;
-        }
-    </style>
 </head>
-<body class="bg-white text-charcoal flex flex-col min-h-screen">
-
-    <!-- TOP ANNOUNCEMENT BAR -->
-    <div class="bg-charcoal text-white text-xs sm:text-sm py-2 text-center font-medium flex justify-between items-center px-6">
-        <span class="hidden md:inline"><i class="fa-solid fa-truck-fast text-brand-500 mr-2"></i> Nationwide Delivery Across Nigeria</span>
-        <span class="mx-auto md:mx-0">✨ Luxury Interior Design, POP Ceilings, Paints & Furnishings</span>
-        <a href="https://wa.me/2348107974034" target="_blank" class="hidden md:flex items-center text-brand-500 hover:text-white transition">
-            <i class="fa-brands fa-whatsapp mr-1"></i> Direct Hotline: +234 810 797 4034
-        </a>
+<body id="top" class="bg-white text-charcoal flex flex-col min-h-screen">
+    <div class="bg-charcoal text-white text-[11px] sm:text-sm py-2 px-4 text-center font-medium flex flex-col sm:flex-row justify-between items-center gap-1">
+        <span><i class="fa-solid fa-truck-fast text-brand-500 mr-2"></i> Nationwide delivery across Nigeria</span>
+        <span>Welcome to Promiseedee Interior Design</span>
+        <a href="https://wa.me/2348107974034" target="_blank" class="flex items-center text-brand-500 hover:text-white transition"><i class="fa-brands fa-whatsapp mr-1"></i> Hotline: +234 810 797 4034</a>
     </div>
-
-    <!-- MAIN HEADER & NAVIGATION -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                
-                <!-- Logo -->
-                <div class="flex items-center gap-3 cursor-pointer" onclick="filterByCategory('all')">
-                    <div class="w-11 h-11 bg-brand-500 rounded-xl flex items-center justify-center text-white font-black text-2xl shadow-lg shadow-brand-500/30">
-                        P
-                    </div>
-                    <div>
-                        <span class="text-xl sm:text-2xl font-black tracking-tight text-charcoal block leading-none">
-                            PROMISEEDEE
-                        </span>
-                        <span class="text-xs font-semibold uppercase tracking-widest text-brand-500 block mt-1">
-                            Interior Design
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Search Bar -->
-                <div class="hidden lg:flex flex-1 max-w-md mx-8 relative">
-                    <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Search furniture, lights, paints, curtains..." 
-                           class="w-full bg-gray-50 border border-gray-200 rounded-full py-2.5 pl-11 pr-4 text-sm focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition">
-                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-gray-400"></i>
-                </div>
-
-                <!-- Actions -->
-                <div class="flex items-center gap-4">
-                    <button onclick="toggleServiceModal()" class="hidden sm:flex items-center gap-2 bg-charcoal hover:bg-brand-500 text-white px-4 py-2.5 rounded-full text-sm font-semibold transition shadow-md">
-                        <i class="fa-solid fa-compass-drafting text-brand-500 group-hover:text-white"></i>
-                        <span>Book Service</span>
-                    </button>
-
-                    <!-- Cart Toggle Button -->
-                    <button onclick="toggleCartDrawer()" class="relative bg-brand-50 hover:bg-brand-100 text-brand-600 p-3 rounded-full transition">
-                        <i class="fa-solid fa-bag-shopping text-xl"></i>
-                        <span id="cartBadge" class="absolute -top-1 -right-1 bg-brand-500 text-white text-xs font-extrabold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow">
-                            0
-                        </span>
-                    </button>
-
-                    <button onclick="toggleMobileMenu()" class="lg:hidden text-charcoal text-2xl focus:outline-none">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-                </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between py-3 gap-3">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="scrollToTopAndReset()">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-500 text-white flex items-center justify-center text-xl font-black shadow">P</div>
+                <div><span class="text-lg sm:text-2xl font-black tracking-tight block leading-none">PROMISEEDEE</span><span class="text-[9px] sm:text-xs font-semibold uppercase tracking-widest text-brand-500 block mt-1">Interior Design</span></div>
             </div>
-
-            <!-- Mobile Search Bar -->
-            <div class="pb-3 lg:hidden">
-                <div class="relative">
-                    <input type="text" id="mobileSearchInput" oninput="handleMobileSearch()" placeholder="Search catalog..." 
-                           class="w-full bg-gray-50 border border-gray-200 rounded-full py-2 pl-10 pr-4 text-sm focus:outline-none focus:border-brand-500">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-2.5 text-gray-400"></i>
-                </div>
+            <div class="flex items-center gap-2 sm:gap-3 order-2 lg:order-3">
+                <button onclick="openServiceModal()" class="bg-brand-500 hover:bg-brand-600 text-white font-bold px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full text-xs sm:text-sm transition shadow"><i class="fa-solid fa-compass-drafting mr-1"></i> Book Service</button>
+                <button onclick="toggleCartDrawer()" class="relative bg-brand-50 hover:bg-brand-100 text-brand-600 p-2.5 sm:p-3 rounded-full transition"><i class="fa-solid fa-bag-shopping text-lg sm:text-xl"></i><span id="cartBadge" class="absolute -top-1 -right-1 bg-brand-500 text-white text-xs font-extrabold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow">0</span></button>
             </div>
-        </div>
-
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-6 space-y-3">
-            <a href="#hero" onclick="toggleMobileMenu()" class="block font-medium py-2 text-charcoal hover:text-brand-500">Home</a>
-            <a href="#catalog" onclick="toggleMobileMenu()" class="block font-medium py-2 text-charcoal hover:text-brand-500">All Products & Categories</a>
-            <a href="#paints" onclick="toggleMobileMenu()" class="block font-medium py-2 text-charcoal hover:text-brand-500">Promise Eedee Paints</a>
-            <a href="#services" onclick="toggleMobileMenu()" class="block font-medium py-2 text-charcoal hover:text-brand-500">Interior Design Services</a>
-            <button onclick="toggleMobileMenu(); toggleServiceModal();" class="w-full text-left bg-brand-500 text-white font-semibold py-2.5 px-4 rounded-xl">
-                <i class="fa-solid fa-calendar-check mr-2"></i> Book Consultation
-            </button>
+            <div class="w-full lg:flex-1 lg:max-w-md lg:mx-8 relative order-3 lg:order-2">
+                <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Search furniture, lighting, paints, decor..." class="w-full bg-gray-50 border border-gray-200 rounded-full py-2 pl-10 pr-4 text-xs sm:text-sm focus:outline-none focus:border-brand-500">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-2.5 text-gray-400 text-xs"></i>
+            </div>
         </div>
     </header>
-
-    <!-- HERO SECTION -->
-    <section id="hero" class="relative bg-gradient-to-br from-gray-900 via-charcoal to-black text-white overflow-hidden py-16 lg:py-24">
-        <div class="absolute inset-0 bg-pattern"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 bg-brand-500/20 border border-brand-500/40 text-brand-500 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold uppercase">
-                        <i class="fa-solid fa-crown text-amber-400"></i> Premium Interior Solutions & Decor
-                    </div>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none">
-                        Elevate Your Space with <span class="text-brand-500">Promiseedee</span> Design
-                    </h1>
-                    <p class="text-gray-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-normal">
-                        Residential, commercial, and outdoor interior design, custom POP ceilings, and Promise Eedee paints and wall primers, with nationwide delivery across Nigeria.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
-                        <a href="#catalog" class="bg-brand-500 hover:bg-brand-600 text-white font-bold px-8 py-4 rounded-2xl shadow-lg shadow-brand-500/30 transition text-center flex items-center justify-center gap-2">
-                            <span>Explore Store</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                        <button onclick="toggleServiceModal()" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-8 py-4 rounded-2xl backdrop-blur-sm transition text-center">
-                            Request 3D Consultation
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
-                        <div>
-                            <p class="text-2xl lg:text-3xl font-black text-brand-500">3D</p>
-                            <p class="text-xs text-gray-400 mt-1">Space Visualization</p>
-                        </div>
-                        <div>
-                            <p class="text-2xl lg:text-3xl font-black text-white">6</p>
-                            <p class="text-xs text-gray-400 mt-1">Design Services</p>
-                        </div>
-                        <div>
-                            <p class="text-2xl lg:text-3xl font-black text-brand-500">&#8358;</p>
-                            <p class="text-xs text-gray-400 mt-1">Nigerian Naira</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative">
-                    <div class="relative mx-auto max-w-md lg:max-w-none rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10 bg-gray-800">
-                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80" 
-                             alt="Luxury Living Room Interior" 
-                             class="w-full h-[400px] lg:h-[500px] object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6">
-                            <span class="bg-brand-500 text-white text-xs font-bold uppercase px-3 py-1 rounded-full w-max mb-2">Design Inspiration</span>
-                            <h3 class="text-white font-bold text-xl">Modern Living Room & POP Ceiling Concept</h3>
-                            <p class="text-gray-300 text-xs mt-1">Interior styling concept</p>
-                        </div>
-                    </div>
-                </div>
+    <section class="relative bg-cover bg-center bg-no-repeat py-16 lg:py-32 text-white" style="background-image:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1920&q=80')">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
+            <span class="inline-block bg-brand-500/30 border border-brand-500/50 text-orange-200 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">Residential, Commercial &amp; Outdoor Interior Design</span>
+            <h1 class="text-3xl sm:text-6xl font-black tracking-tight leading-tight">Design your space with <span class="text-brand-500">Promiseedee Interior</span></h1>
+            <p class="text-gray-200 text-sm sm:text-lg max-w-2xl mx-auto">Thoughtful interior design, quality finishes, and Promise Eedee paints for residential, commercial, and outdoor spaces. Nationwide delivery across Nigeria.</p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="#catalog" class="inline-block bg-brand-500 hover:bg-brand-600 text-white font-bold px-8 py-4 rounded-2xl shadow-xl transition">Explore Our Collection <i class="fa-solid fa-arrow-right ml-2"></i></a>
+                <button type="button" onclick="openServiceModal()" class="inline-block bg-white/15 hover:bg-white/25 border border-white/40 text-white font-bold px-8 py-4 rounded-2xl backdrop-blur-sm transition"><i class="fa-solid fa-compass-drafting mr-2"></i> Book Service</button>
             </div>
         </div>
     </section>
-
-    <!-- CATALOG SECTION -->
-    <section id="catalog" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-1">
-        <div class="text-center max-w-3xl mx-auto mb-10">
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal">Explore Our Collections</h2>
-            <p class="text-gray-500 mt-2 text-sm sm:text-base">Browse through our vast catalog of luxury furniture, ceiling finishing materials, custom paints, and interior accessories.</p>
-        </div>
-
-        <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar scroll-smooth" id="categoryBar"></div>
-
-        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
-
-        <div id="emptyState" class="hidden py-16 text-center">
-            <i class="fa-solid fa-box-open text-5xl text-gray-300 mb-4 block"></i>
-            <h3 class="text-lg font-bold text-gray-600">No items found matching your filter</h3>
-            <p class="text-gray-400 text-sm mt-1">Try switching categories or clearing your search term.</p>
-            <button onclick="filterByCategory('all')" class="mt-4 bg-brand-500 text-white px-5 py-2 rounded-xl font-semibold text-sm">
-                Show All Products
-            </button>
-        </div>
+    <section id="catalog" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-1 w-full">
+        <div class="text-center mb-6"><h2 id="catalogTitle" class="text-2xl sm:text-4xl font-extrabold">Interior Collection</h2><p class="text-sm text-gray-500 mt-2">Browse furniture, finishes, Promise Eedee paints, and more.</p></div>
+        <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar scroll-smooth"></div>
+        <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
     </section>
-
-    <!-- PAINTS BANNER -->
-    <section id="paints" class="bg-gradient-to-r from-orange-600 to-brand-500 text-white py-16 my-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                <div class="space-y-4">
-                    <span class="bg-white/20 text-white font-bold text-xs uppercase px-3 py-1 rounded-full">Signature Brand</span>
-                    <h2 class="text-3xl sm:text-4xl font-black">Promise Eedee Paints & Wall Primers</h2>
-                    <p class="text-orange-100 leading-relaxed text-sm sm:text-base">
-                        Explore Promise Eedee Premium Matt Emulsion, Silk Emulsion, High Gloss Wood & Metal Paint, Exterior Weather-Resistant Paint Shield, Interior Wall Primer, and Exterior Heavy Primer.
-                    </p>
-                    <ul class="space-y-2 text-sm font-semibold text-white/90">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-300"></i> Premium Matt & Silk Emulsion</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-300"></i> High Gloss Wood & Metal Paint</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-300"></i> Interior Wall Primer & Exterior Heavy Primer</li>
-                    </ul>
-                    <button onclick="filterByCategory('paints')" class="bg-white text-brand-600 hover:bg-charcoal hover:text-white font-bold px-6 py-3 rounded-xl transition shadow-lg mt-4 inline-block">
-                        Shop Paint Range
-                    </button>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-md border border-white/20 text-center">
-                        <i class="fa-solid fa-paint-roller text-4xl text-amber-300 mb-3"></i>
-                        <h4 class="font-bold text-lg">Silk Emulsion</h4>
-                        <p class="text-xs text-orange-100 mt-1">Interior paint for a smooth, refined finish.</p>
-                    </div>
-                    <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-md border border-white/20 text-center">
-                        <i class="fa-solid fa-shield-halved text-4xl text-amber-300 mb-3"></i>
-                        <h4 class="font-bold text-lg">Weather-Proof</h4>
-                        <p class="text-xs text-orange-100 mt-1">Exterior Weather-Resistant Paint Shield.</p>
-                    </div>
-                </div>
+    <footer class="bg-charcoal text-white pt-12 pb-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div><h3 class="text-sm font-extrabold uppercase tracking-wider text-brand-500 mb-4 border-b border-gray-800 pb-2">Browse Categories</h3><div id="footerCategoryBar" class="flex flex-wrap gap-2"></div></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center border-t border-gray-800 pt-8">
+                <div><div class="flex items-center gap-3 mb-2"><div class="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center font-black">P</div><span class="text-lg font-black">PROMISEEDEE INTERIOR</span></div><p class="text-xs text-gray-400">Residential, commercial, and outdoor design. Nationwide delivery across Nigeria.</p></div>
+                <div class="flex md:justify-center"><a href="https://wa.me/2348107974034" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 rounded-full px-5 py-3 text-sm font-bold"><i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp: +234 810 797 4034</a></div>
+                <div class="md:text-right"><a href="/admin" target="_blank" class="inline-flex items-center gap-1 text-brand-500 hover:text-white font-bold text-xs bg-white/5 px-3.5 py-2 rounded-lg"><i class="fa-solid fa-lock text-[10px]"></i> Admin Login</a></div>
             </div>
-        </div>
-    </section>
-
-    <!-- SERVICES SECTION -->
-    <section id="services" class="py-16 bg-softbg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-brand-500 font-bold uppercase tracking-wider text-xs">Turnkey Design Solutions</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal mt-1">Professional Interior Design Services</h2>
-                <p class="text-gray-500 mt-2 text-sm sm:text-base">From conceptual 3D visualizations to POP ceiling installations and complete renovation works.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="servicesGrid"></div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="bg-charcoal text-white pt-16 pb-8 border-t border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-                <div class="space-y-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-brand-500 rounded-xl flex items-center justify-center text-white font-black text-xl">
-                            P
-                        </div>
-                        <span class="text-xl font-black text-white">PROMISEEDEE</span>
-                    </div>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        Transforming residential, commercial, and outdoor spaces with bespoke furniture, custom ceilings, and high-quality paint products.
-                    </p>
-                </div>
-                <div>
-                    <h4 class="text-white font-bold text-base mb-4 border-l-4 border-brand-500 pl-3">Popular Categories</h4>
-                    <ul class="space-y-2 text-sm text-gray-400">
-                        <li><a href="#catalog" onclick="filterByCategory('furniture')" class="hover:text-brand-500 transition">Luxury Sofa Sets & Tables</a></li>
-                        <li><a href="#catalog" onclick="filterByCategory('lighting')" class="hover:text-brand-500 transition">Modern Chandeliers & Lighting</a></li>
-                        <li><a href="#catalog" onclick="filterByCategory('paints')" class="hover:text-brand-500 transition">Promise Eedee Paints</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-white font-bold text-base mb-4 border-l-4 border-brand-500 pl-3">Design Services</h4>
-                    <ul class="space-y-2 text-sm text-gray-400">
-                        <li><a href="#services" class="hover:text-brand-500 transition">Full Interior Design Service</a></li>
-                        <li><a href="#services" class="hover:text-brand-500 transition">POP Ceiling Design & Installation</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-white font-bold text-base mb-4 border-l-4 border-brand-500 pl-3">Contact Vendor</h4>
-                    <ul class="space-y-3 text-sm text-gray-400">
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-phone text-brand-500 mt-1"></i>
-                            <a href="tel:+2348107974034" class="hover:text-white">+234 810 797 4034</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div class="pt-8 border-t border-gray-800 text-center text-xs text-gray-500 flex flex-col sm:flex-row justify-between items-center gap-4">
-                <p>&copy; 2026 Promiseedee Interior Design. All rights reserved.</p>
-                <div class="flex gap-4 items-center">
-                    <a href="#" class="hover:underline">Privacy Policy</a>
-                    <a href="#" class="hover:underline">Terms of Service</a>
-                    <a href="/admin" target="_blank" class="text-brand-500 hover:text-white font-bold transition flex items-center gap-1 bg-white/5 px-2.5 py-1 rounded-md">
-                        <i class="fa-solid fa-lock text-[10px]"></i> Admin Portal
-                    </a>
-                    <a href="https://wa.me/2348107974034" class="hover:underline text-brand-500">Order Hotline</a>
-                </div>
-            </div>
+            <div class="border-t border-gray-800/60 pt-6 text-center text-xs text-gray-500"><p>&copy; 2026 Promiseedee Interior Design. All rights reserved. Hotline: +234 810 797 4034</p></div>
         </div>
     </footer>
-
-    <!-- SHOPPING CART DRAWER -->
     <div id="cartOverlay" class="fixed inset-0 bg-black/60 z-50 opacity-0 pointer-events-none transition-opacity duration-300" onclick="toggleCartDrawer()"></div>
-    <div id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-        <div class="p-5 bg-charcoal text-white flex items-center justify-between border-b border-gray-800">
-            <div class="flex items-center gap-2">
-                <i class="fa-solid fa-bag-shopping text-brand-500 text-xl"></i>
-                <h3 class="font-bold text-lg">Your Cart</h3>
-                <span id="drawerItemCount" class="bg-brand-500 text-white text-xs px-2 py-0.5 rounded-full font-bold">0</span>
-            </div>
-            <button onclick="toggleCartDrawer()" class="text-gray-400 hover:text-white text-xl">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
-
-        <div class="p-5 border-t border-gray-200 bg-gray-50 space-y-4">
-            <div class="space-y-2">
-                <div class="flex justify-between text-sm text-gray-600">
-                    <span>Subtotal</span>
-                    <span id="cartSubtotal" class="font-semibold text-charcoal">&#8358;0.00</span>
-                </div>
-                <div class="flex justify-between text-lg font-black text-charcoal border-t border-gray-200 pt-2">
-                    <span>Total</span>
-                    <span id="cartTotal" class="text-brand-600">&#8358;0.00</span>
-                </div>
-            </div>
-
-            <div class="space-y-2">
-                <input type="text" id="customerName" placeholder="Your Full Name *" class="w-full text-xs p-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-500">
-                <input type="tel" id="customerPhone" required placeholder="Phone / WhatsApp Number *" class="w-full text-xs p-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-500">
-                <input type="text" id="customerAddress" placeholder="Delivery Address / City *" class="w-full text-xs p-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-500">
-                <textarea id="customerNotes" placeholder="Additional notes or specifications..." rows="2" class="w-full text-xs p-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-500 resize-none"></textarea>
-            </div>
-
-            <button onclick="checkoutViaWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20">
-                <i class="fa-brands fa-whatsapp text-xl"></i>
-                <span>Checkout & Save to Database</span>
-            </button>
-        </div>
+    <div id="cartDrawer" class="fixed top-0 right-0 h-full w-full sm:max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-4 bg-charcoal text-white flex items-center justify-between"><h3 class="font-bold text-lg">Your Cart (<span id="drawerItemCount">0</span>)</h3><button onclick="toggleCartDrawer()" class="text-gray-400 hover:text-white text-xl p-2"><i class="fa-solid fa-xmark"></i></button></div>
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+        <div class="p-4 border-t bg-gray-50 space-y-3"><div class="flex justify-between font-black text-lg"><span>Total:</span><span id="cartTotal" class="text-brand-600">&#8358;0.00</span></div><button onclick="openCheckoutModal()" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3.5 rounded-xl">Proceed to Checkout <i class="fa-solid fa-arrow-right ml-1"></i></button></div>
     </div>
-
-    <!-- SERVICE CONSULTATION MODAL -->
-    <div id="serviceModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl p-6 sm:p-8 relative">
-            <button onclick="toggleServiceModal()" class="absolute top-4 right-4 text-gray-400 hover:text-charcoal text-2xl">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div class="text-center mb-6">
-                <div class="w-12 h-12 bg-brand-100 text-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl">
-                    <i class="fa-solid fa-compass-drafting"></i>
-                </div>
-                <h3 class="text-2xl font-bold text-charcoal">Book Interior Consultation</h3>
-                <p class="text-xs text-gray-500 mt-1">Specify your project details to save your booking and launch WhatsApp.</p>
-            </div>
-
-            <form onsubmit="submitServiceBooking(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Service Type</label>
-                    <select id="bookingServiceType" class="w-full text-sm border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-brand-500">
-                        <option value="Full Interior Design Service">Full Interior Design Service</option>
-                        <option value="3D Interior Visualization">3D Interior Visualization</option>
-                        <option value="POP Ceiling Design & Installation">POP Ceiling Design & Installation</option>
-                        <option value="Living Room / Bedroom / Kitchen Design">Room Design (Living/Bed/Kitchen)</option>
-                        <option value="Professional Painting Services">Professional Painting Services</option>
-                        <option value="Exterior Colour & Renovation">Exterior Consultation & Renovation</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Preferred Date *</label>
-                    <input type="date" id="bookingDate" required class="w-full text-sm border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-brand-500">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Your Full Name</label>
-                    <input type="text" id="bookingName" required placeholder="e.g. Mr. Chinedu Okafor" class="w-full text-sm border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-brand-500">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">Phone Number *</label>
-                        <input type="tel" id="bookingPhone" required placeholder="e.g. 08012345678" class="w-full text-sm border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-brand-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">Email Address</label>
-                        <input type="email" id="bookingEmail" placeholder="e.g. chinedu@example.com" class="w-full text-sm border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-brand-500">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Location / City</label>
-                    <input type="text" id="bookingLocation" required placeholder="e.g. Lekki, Lagos or Abuja" class="w-full text-sm border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-brand-500">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Project Details / Scope</label>
-                    <textarea id="bookingDetails" rows="3" placeholder="Describe room size, timeline, special requests..." class="w-full text-sm border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-brand-500 resize-none"></textarea>
-                </div>
-
-                <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-brand-500/20">
-                    <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <span>Save Booking & Launch WhatsApp</span>
-                </button>
-            </form>
+    <div id="checkoutModal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 overflow-y-auto hidden"><div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5 my-8">
+        <div class="flex justify-between items-center border-b pb-4"><h3 class="text-xl font-extrabold">Complete Your Checkout</h3><button onclick="closeCheckoutModal()" class="text-gray-400 text-xl"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="bg-orange-50 border border-brand-500/30 rounded-2xl p-4 space-y-2"><h4 class="font-extrabold text-sm text-brand-700"><i class="fa-solid fa-credit-card mr-2"></i>Payment &amp; Order Support</h4><p class="text-xs text-gray-700">Contact Promiseedee Interior Design for current payment instructions and delivery support.</p><a class="text-xs font-bold text-brand-600 underline" href="https://wa.me/2348107974034" target="_blank">Chat on WhatsApp: +234 810 797 4034</a></div>
+        <form id="checkoutForm" onsubmit="submitOrder(event)" class="space-y-3"><h4 class="font-bold text-xs uppercase tracking-wider text-gray-500">Delivery Information</h4>
+            <div><label class="text-[11px] font-bold text-gray-600">Full Name *</label><input type="text" id="delName" required class="w-full text-xs p-3 border rounded-xl"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="text-[11px] font-bold text-gray-600">Phone Number *</label><input type="tel" id="delPhone" required placeholder="08107974034" class="w-full text-xs p-3 border rounded-xl"></div><div><label class="text-[11px] font-bold text-gray-600">WhatsApp Number</label><input type="tel" id="delWhatsapp" placeholder="Optional" class="w-full text-xs p-3 border rounded-xl"></div></div>
+            <div><label class="text-[11px] font-bold text-gray-600">Delivery Address *</label><input type="text" id="delAddress" required class="w-full text-xs p-3 border rounded-xl"></div>
+            <div class="grid grid-cols-2 gap-3"><div><label class="text-[11px] font-bold text-gray-600">City *</label><input type="text" id="delCity" required placeholder="Calabar" class="w-full text-xs p-3 border rounded-xl"></div><div><label class="text-[11px] font-bold text-gray-600">State *</label><input type="text" id="delState" required placeholder="Cross River" class="w-full text-xs p-3 border rounded-xl"></div></div>
+            <div><label class="text-[11px] font-bold text-gray-600">Additional Delivery Instructions</label><textarea id="delNotes" class="w-full text-xs p-3 border rounded-xl h-16"></textarea></div>
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-xl"><i class="fa-brands fa-whatsapp mr-2"></i>Place Order &amp; Continue on WhatsApp</button>
+        </form>
+    </div></div>
+    <div id="receiptModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 hidden"><div class="bg-white rounded-3xl max-w-md w-full p-8 text-center space-y-5"><div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto"><i class="fa-solid fa-check"></i></div><h3 class="text-2xl font-black">Order Placed Successfully!</h3><p class="text-xs text-gray-500">Order ID: <strong id="successOrderId" class="text-brand-600"></strong></p><p class="text-xs text-gray-600 bg-gray-50 p-3 rounded-xl">Send your order confirmation to WhatsApp. Attach your payment receipt if applicable.</p><a id="whatsappReceiptBtn" href="#" target="_blank" class="block bg-emerald-600 hover:bg-emerald-700 text-white font-black py-4 rounded-xl"><i class="fa-brands fa-whatsapp mr-2"></i>Continue on WhatsApp</a><button onclick="closeReceiptModal()" class="text-xs text-gray-400 font-bold">Return to Store</button></div></div>
+    <div id="serviceModal" class="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4 overflow-y-auto hidden" onclick="closeServiceModal()"><div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5 my-8 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+        <div class="flex justify-between items-center border-b pb-4"><div><h3 class="text-xl sm:text-2xl font-black">Book a Service</h3><p class="text-xs text-gray-500 mt-1">Promiseedee Interior Design · Nationwide delivery across Nigeria</p></div><button onclick="closeServiceModal()" class="text-gray-400 text-xl"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="bg-orange-50/70 border border-brand-500/20 rounded-2xl p-4 space-y-4"><div><h4 class="font-black">INTERIOR DESIGN &amp; SPACE SERVICES</h4><p class="text-xs text-gray-600 mt-1">Services for residential, commercial, and outdoor spaces.</p></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"><div class="bg-white p-3 rounded-xl"><b class="text-brand-600">Full Interior Design Service</b><p>End-to-end interior planning, furniture arrangement, and spatial styling.</p></div><div class="bg-white p-3 rounded-xl"><b class="text-brand-600">3D Interior Visualization</b><p>Photorealistic 3D architectural renders before material purchasing.</p></div><div class="bg-white p-3 rounded-xl"><b class="text-brand-600">POP Ceiling Design &amp; Installation</b><p>Bespoke cornices, access panels, LED troughs, and modern ceilings.</p></div><div class="bg-white p-3 rounded-xl"><b class="text-brand-600">Living Room &amp; Bedroom Design</b><p>Tailored lounge styling, wall and acoustic panels, and mood lighting.</p></div><div class="bg-white p-3 rounded-xl"><b class="text-brand-600">Professional Painting Services</b><p>Promise Eedee paints, primers, and exterior weather coats.</p></div><div class="bg-white p-3 rounded-xl"><b class="text-brand-600">Renovation &amp; Colour Consultation</b><p>On-site consultation, material sourcing, exterior advice, and maintenance.</p></div></div>
+            <div class="bg-white p-3 rounded-xl text-xs"><b>PROMISE EEDEE PAINTS &amp; WALL PRIMERS</b><p class="mt-1">Premium Matt Emulsion, Silk Emulsion, High Gloss Wood &amp; Metal Paint, Exterior Weather-Resistant Paint Shield, Interior Wall Primer, and Exterior Heavy Primer.</p></div>
         </div>
-    </div>
-
-    <!-- STOREFRONT LOGIC -->
+        <form onsubmit="submitServiceBooking(event)" class="space-y-3"><h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-500">Request a Consultation</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="text-[11px] font-bold">Select Service *</label><select id="bookingService" required class="w-full text-xs p-3 border rounded-xl"><option>Full Interior Design Service</option><option>3D Interior Visualization</option><option>POP Ceiling Design &amp; Installation</option><option>Living Room / Bedroom / Kitchen Design</option><option>Professional Painting Services</option><option>Exterior Colour &amp; Renovation</option></select></div><div><label class="text-[11px] font-bold">Preferred Date *</label><input type="date" id="bookingDate" required class="w-full text-xs p-3 border rounded-xl"></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="text-[11px] font-bold">Your Name *</label><input id="bookingName" required class="w-full text-xs p-3 border rounded-xl"></div><div><label class="text-[11px] font-bold">Phone / WhatsApp *</label><input type="tel" id="bookingPhone" required placeholder="08107974034" class="w-full text-xs p-3 border rounded-xl"></div></div><div><label class="text-[11px] font-bold">Project Details</label><textarea id="bookingNotes" placeholder="Describe your space and project goals..." class="w-full text-xs p-3 border rounded-xl h-16"></textarea></div><button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-xl"><i class="fa-brands fa-whatsapp mr-2"></i>Book Service via WhatsApp</button></form>
+    </div></div>
     <script>
-        let CATALOG = [];
-        const CATEGORIES = [
-            { id: 'all', name: 'All Products', icon: 'fa-cubes' },
-            { id: 'furniture', name: 'Furniture', icon: 'fa-couch' },
-            { id: 'lighting', name: 'Lighting', icon: 'fa-lightbulb' },
-            { id: 'curtains', name: 'Curtains & Blinds', icon: 'fa-scroll' },
-            { id: 'rugs', name: 'Rugs & Flooring', icon: 'fa-rug' },
-            { id: 'walldecor', name: 'Wall Decor', icon: 'fa-border-all' },
-            { id: 'pop', name: 'POP Ceilings', icon: 'fa-hammer' },
-            { id: 'paints', name: 'Promise Eedee Paints', icon: 'fa-paint-roller' },
-            { id: 'bedding', name: 'Bedding', icon: 'fa-bed' },
-            { id: 'kitchenbath', name: 'Kitchen & Bath', icon: 'fa-sink' },
-            { id: 'affiliate', name: 'Smart Deals', icon: 'fa-tags' }
-        ];
-        const SERVICES = [
-            { title: 'Full Interior Design Service', desc: 'Complete end-to-end interior planning, furniture arrangement, and spatial styling.', icon: 'fa-house-chimney-window' },
-            { title: '3D Interior Visualization', desc: 'Photorealistic 3D architectural renders of your space before purchasing materials.', icon: 'fa-cubes-stacked' },
-            { title: 'POP Ceiling Design & Installation', desc: 'Bespoke POP cornices, ceiling access panels, LED troughs, and modern ceiling designs.', icon: 'fa-layer-group' },
-            { title: 'Living Room & Bedroom Design', desc: 'Tailored luxury lounge setup, wall paneling, acoustic panels, and mood lighting.', icon: 'fa-couch' },
-            { title: 'Professional Painting Services', desc: 'Application of Promise Eedee paints, primers, and exterior weather coats.', icon: 'fa-paint-roller' },
-            { title: 'Renovation & Colour Consultation', desc: 'On-site technical consultation, material sourcing, exterior consultation, and maintenance works.', icon: 'fa-palette' }
-        ];
-        let activeCategory='all', searchQuery='', cart=[];
-        window.addEventListener('DOMContentLoaded', async()=>{await fetchCatalogData();renderCategoryBar();renderProducts();renderServices();updateCartUI();});
-        async function fetchCatalogData(){try{const r=await fetch('/api/products');const d=await r.json();if(d.success)CATALOG=d.data||[];}catch(e){console.error('Failed to load products',e);}}
-        function renderCategoryBar(){document.getElementById('categoryBar').innerHTML=CATEGORIES.map(c=>`<button onclick="filterByCategory('${c.id}')" class="px-4 py-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-2 border ${activeCategory===c.id?'bg-brand-500 text-white border-brand-500 shadow-md':'bg-white text-gray-700 border-gray-200 hover:border-brand-500 hover:text-brand-500'}"><i class="fa-solid ${c.icon}"></i><span>${c.name}</span></button>`).join('');}
-        function filterByCategory(id){activeCategory=id;renderCategoryBar();renderProducts();}
-        function handleSearch(){searchQuery=document.getElementById('searchInput').value.toLowerCase().trim();const m=document.getElementById('mobileSearchInput');if(m)m.value=document.getElementById('searchInput').value;renderProducts();}
-        function handleMobileSearch(){searchQuery=document.getElementById('mobileSearchInput').value.toLowerCase().trim();const d=document.getElementById('searchInput');if(d)d.value=document.getElementById('mobileSearchInput').value;renderProducts();}
-        function renderProducts(){const grid=document.getElementById('productsGrid'),empty=document.getElementById('emptyState');const list=CATALOG.filter(p=>(activeCategory==='all'||p.category===activeCategory)&&p.name.toLowerCase().includes(searchQuery));if(!list.length){grid.innerHTML='';empty.classList.remove('hidden');return;}empty.classList.add('hidden');grid.innerHTML=list.map(p=>{const image=p.img||(p.images&&p.images[0])||'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80';return `<article class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group"><div class="relative h-48 bg-gray-100 overflow-hidden"><img src="${image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute top-3 left-3 bg-white/90 text-charcoal text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md shadow-sm">${p.category}</span></div><div class="p-4 flex-1 flex flex-col justify-between"><h3 class="font-bold text-gray-800 text-sm leading-snug group-hover:text-brand-500 line-clamp-2">${p.name}</h3><div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between"><div><span class="text-xs text-gray-400 block font-medium">Price</span><span class="font-black text-brand-600 text-base">₦${Number(p.price).toLocaleString()}</span></div><button onclick="addToCart('${p.id}')" class="bg-brand-50 hover:bg-brand-500 text-brand-600 hover:text-white p-2.5 rounded-xl transition-all"><i class="fa-solid fa-cart-plus"></i></button></div></div></article>`;}).join('');}
-        function renderServices(){document.getElementById('servicesGrid').innerHTML=SERVICES.map(s=>`<article class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition"><div class="w-12 h-12 bg-brand-50 rounded-2xl flex items-center justify-center text-brand-500 text-2xl mb-4"><i class="fa-solid ${s.icon}"></i></div><h3 class="font-bold text-lg text-charcoal mb-2">${s.title}</h3><p class="text-gray-500 text-xs leading-relaxed mb-4">${s.desc}</p><button onclick="openSpecificServiceBooking('${s.title}')" class="text-brand-500 font-bold text-xs hover:underline flex items-center gap-1">Request Service <i class="fa-solid fa-arrow-right text-[10px]"></i></button></article>`).join('');}
-        function addToCart(id){const p=CATALOG.find(x=>x.id===id);if(!p||p.stock<=0)return alert('This item is currently unavailable.');const x=cart.find(y=>y.id===id);if(x)x.qty++;else cart.push({...p,qty:1});updateCartUI();toggleCartDrawer(true);}
-        function updateQuantity(id,delta){const x=cart.find(y=>y.id===id);if(!x)return;const p=CATALOG.find(y=>y.id===id);if(delta>0&&p&&x.qty>=p.stock)return alert(`Only ${p.stock} units are available.`);x.qty+=delta;if(x.qty<1)cart=cart.filter(y=>y.id!==id);updateCartUI();}
-        function removeFromCart(id){cart=cart.filter(x=>x.id!==id);updateCartUI();}
-        function updateCartUI(){const qty=cart.reduce((a,x)=>a+x.qty,0),sum=cart.reduce((a,x)=>a+x.price*x.qty,0);document.getElementById('cartBadge').innerText=qty;document.getElementById('drawerItemCount').innerText=qty;document.getElementById('cartSubtotal').innerText='₦'+sum.toLocaleString();document.getElementById('cartTotal').innerText='₦'+sum.toLocaleString();const el=document.getElementById('cartItemsContainer');el.innerHTML=cart.length?cart.map(x=>`<div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl border border-gray-100"><img src="${x.img||''}" alt="" class="w-14 h-14 object-cover rounded-lg bg-gray-200"><div class="flex-1"><h4 class="text-xs font-bold line-clamp-1">${x.name}</h4><span class="text-xs font-black text-brand-600 block mt-0.5">₦${(x.price*x.qty).toLocaleString()}</span><div class="flex items-center gap-2 mt-2"><button onclick="updateQuantity('${x.id}',-1)" class="w-6 h-6 bg-white border rounded">−</button>${x.qty}<button onclick="updateQuantity('${x.id}',1)" class="w-6 h-6 bg-white border rounded">+</button></div></div><button onclick="removeFromCart('${x.id}')" class="text-gray-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash-can"></i></button></div>`).join(''):'<div class="text-center py-12"><i class="fa-solid fa-basket-shopping text-4xl text-gray-300 mb-2"></i><p class="text-gray-500 font-bold text-sm">Your cart is currently empty</p></div>';}
+        let CATALOG=[];
+        const CATEGORIES=[{id:'all',name:'All Items',icon:'fa-cubes'},{id:'furniture',name:'Furniture',icon:'fa-couch'},{id:'lighting',name:'Lighting',icon:'fa-lightbulb'},{id:'curtains',name:'Curtains & Blinds',icon:'fa-scroll'},{id:'rugs',name:'Rugs & Flooring',icon:'fa-rug'},{id:'walldecor',name:'Wall Decor',icon:'fa-border-all'},{id:'pop',name:'POP Ceilings',icon:'fa-hammer'},{id:'paints',name:'Promise Eedee Paints',icon:'fa-paint-roller'},{id:'bedding',name:'Bedding',icon:'fa-bed'},{id:'kitchenbath',name:'Kitchen & Bath',icon:'fa-sink'},{id:'affiliate',name:'Smart Deals',icon:'fa-tags'}];
+        let activeCategory='all',searchQuery='',cart=[];
+        window.addEventListener('DOMContentLoaded',fetchCatalog);
+        async function fetchCatalog(){try{const r=await fetch('/api/products'),d=await r.json();if(d.success)CATALOG=d.data||[];}catch(e){console.error('Catalog unavailable',e);}renderCategoryBars();renderProducts();updateCartUI();}
+        function renderCategoryBars(){document.getElementById('categoryBar').innerHTML=CATEGORIES.map(c=>`<button onclick="filterByCategory('${c.id}')" class="px-4 py-2.5 rounded-full text-xs font-bold whitespace-nowrap border ${activeCategory===c.id?'bg-brand-500 text-white border-brand-500':'bg-white text-gray-700 border-gray-200'}"><i class="fa-solid ${c.icon} mr-2"></i>${c.name}</button>`).join('');document.getElementById('footerCategoryBar').innerHTML=CATEGORIES.map(c=>`<button onclick="filterByCategory('${c.id}');document.getElementById('catalog').scrollIntoView({behavior:'smooth'})" class="px-3 py-2 rounded-xl text-xs font-bold border border-gray-700 text-gray-300">${c.name}</button>`).join('');}
+        function filterByCategory(id){activeCategory=id;renderCategoryBars();renderProducts();}
+        function scrollToTopAndReset(){window.scrollTo({top:0,behavior:'smooth'});filterByCategory('all');}
+        function handleSearch(){searchQuery=document.getElementById('searchInput').value.toLowerCase().trim();renderProducts();}
+        function renderProducts(){const grid=document.getElementById('productsGrid'),c=CATEGORIES.find(x=>x.id===activeCategory);document.getElementById('catalogTitle').innerText=c?c.name:'Interior Collection';const list=CATALOG.filter(p=>(activeCategory==='all'||p.category===activeCategory)&&p.name.toLowerCase().includes(searchQuery));if(!list.length){grid.innerHTML='<div class="col-span-full text-center py-12 text-gray-400">No items found. Contact us on WhatsApp for availability.</div>';return;}grid.innerHTML=list.map(p=>`<article class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl overflow-hidden flex flex-col"><div class="h-40 bg-orange-50 overflow-hidden"><img src="${p.img||(p.images&&p.images[0])||'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80'}" alt="${p.name}" class="w-full h-full object-cover"></div><div class="p-4 flex-1 flex flex-col justify-between"><div><h3 class="font-bold text-gray-800 text-xs sm:text-sm">${p.name}</h3><span class="text-[10px] text-gray-400 mt-1 block">Available: ${p.stock} units</span></div><div class="mt-3 pt-2 border-t flex items-center justify-between"><span class="font-black text-brand-600">₦${Number(p.price).toLocaleString()}</span><button onclick="addToCart('${p.id}')" class="bg-brand-50 hover:bg-brand-500 text-brand-600 hover:text-white p-2 rounded-xl"><i class="fa-solid fa-cart-plus"></i></button></div></div></article>`).join('');}
+        function addToCart(id){const p=CATALOG.find(x=>x.id===id);if(!p||p.stock<=0)return alert('This item is unavailable.');const x=cart.find(y=>y.id===id);if(x){if(x.qty>=p.stock)return alert(`Only ${p.stock} units available.`);x.qty++;}else cart.push({...p,qty:1});updateCartUI();toggleCartDrawer(true);}
+        function updateQuantity(id,d){const p=CATALOG.find(x=>x.id===id),x=cart.find(y=>y.id===id);if(!x)return;if(d>0&&p&&x.qty>=p.stock)return alert(`Only ${p.stock} units available.`);x.qty+=d;if(x.qty<1)cart=cart.filter(y=>y.id!==id);updateCartUI();}
+        function updateCartUI(){const qty=cart.reduce((a,x)=>a+x.qty,0),sum=cart.reduce((a,x)=>a+x.qty*x.price,0);document.getElementById('cartBadge').innerText=qty;document.getElementById('drawerItemCount').innerText=qty;document.getElementById('cartTotal').innerText='₦'+sum.toLocaleString();document.getElementById('cartItemsContainer').innerHTML=cart.length?cart.map(x=>`<div class="p-3 bg-gray-50 rounded-xl flex justify-between items-center"><div><b class="text-xs">${x.name}</b><div class="text-brand-600 font-bold">₦${(x.price*x.qty).toLocaleString()}</div></div><div class="flex gap-2"><button onclick="updateQuantity('${x.id}',-1)">−</button>${x.qty}<button onclick="updateQuantity('${x.id}',1)">+</button></div></div>`).join(''):'<p class="text-center text-gray-400 py-12">Your cart is empty</p>';}
         function toggleCartDrawer(force=false){const d=document.getElementById('cartDrawer'),o=document.getElementById('cartOverlay');if(force||d.classList.contains('translate-x-full')){d.classList.remove('translate-x-full');o.classList.remove('opacity-0','pointer-events-none');}else{d.classList.add('translate-x-full');o.classList.add('opacity-0','pointer-events-none');}}
-        function toggleMobileMenu(){document.getElementById('mobileMenu').classList.toggle('hidden');}
-        async function checkoutViaWhatsApp(){if(!cart.length)return alert('Your cart is empty.');const customerName=document.getElementById('customerName').value.trim(),phone=document.getElementById('customerPhone').value.trim(),address=document.getElementById('customerAddress').value.trim(),notes=document.getElementById('customerNotes').value.trim();if(!customerName||!phone||!address)return alert('Please enter your name, phone number, and delivery address.');const totalAmount=cart.reduce((a,x)=>a+x.price*x.qty,0);try{const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customerName,phone,whatsapp:phone,address,city:address,state:'',notes,items:cart,totalAmount})});const d=await r.json();if(!d.success)throw new Error(d.message||'Unable to place order.');window.open(d.whatsappUrl,'_blank');cart=[];updateCartUI();toggleCartDrawer();fetchCatalogData();}catch(e){alert(e.message||'Unable to reach the store server. Please contact us on WhatsApp.');}}
-        function toggleServiceModal(){document.getElementById('serviceModal').classList.toggle('hidden');}
-        function openSpecificServiceBooking(title){document.getElementById('bookingServiceType').value=title;document.getElementById('serviceModal').classList.remove('hidden');}
-        async function submitServiceBooking(e){e.preventDefault();const service=document.getElementById('bookingServiceType').value,name=document.getElementById('bookingName').value.trim(),phone=document.getElementById('bookingPhone').value.trim(),location=document.getElementById('bookingLocation').value.trim(),date=document.getElementById('bookingDate').value,email=document.getElementById('bookingEmail').value.trim(),details=document.getElementById('bookingDetails').value.trim();if(!name||!phone||!location||!date)return alert('Please complete the required booking details.');const notes=`Location: ${location}\nEmail: ${email||'Not provided'}\nProject details: ${details}`;const msg=`*SERVICE BOOKING REQUEST - PROMISEEDEE INTERIOR DESIGN*\n*Service:* ${service}\n*Preferred date:* ${date}\n*Name:* ${name}\n*Phone:* ${phone}\n${notes}`;try{const r=await fetch('/api/consultations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service,date,customerName:name,phone,notes})});if(!r.ok)throw new Error('Booking could not be saved.');}catch(err){console.warn('Could not save consultation:',err);}window.open(`https://wa.me/2348107974034?text=${encodeURIComponent(msg)}`,'_blank');toggleServiceModal();e.target.reset();}
+        function openCheckoutModal(){if(!cart.length)return alert('Your cart is empty.');toggleCartDrawer();document.getElementById('checkoutModal').classList.remove('hidden');}
+        function closeCheckoutModal(){document.getElementById('checkoutModal').classList.add('hidden');}
+        async function submitOrder(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim(),customerName=v('delName'),phone=v('delPhone'),whatsapp=v('delWhatsapp'),address=v('delAddress'),city=v('delCity'),state=v('delState'),notes=v('delNotes'),totalAmount=cart.reduce((a,x)=>a+x.price*x.qty,0);try{const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customerName,phone,whatsapp,address,city,state,notes,items:cart,totalAmount})}),d=await r.json();if(!d.success)throw Error(d.message||'Checkout failed.');closeCheckoutModal();document.getElementById('successOrderId').innerText=d.orderId;document.getElementById('whatsappReceiptBtn').href=d.whatsappUrl;document.getElementById('receiptModal').classList.remove('hidden');cart=[];updateCartUI();fetchCatalog();}catch(err){alert(err.message||'Unable to process your order.');}}
+        function closeReceiptModal(){document.getElementById('receiptModal').classList.add('hidden');}
+        function openServiceModal(){document.getElementById('serviceModal').classList.remove('hidden');}
+        function closeServiceModal(){document.getElementById('serviceModal').classList.add('hidden');}
+        async function submitServiceBooking(e){e.preventDefault();const service=document.getElementById('bookingService').value,date=document.getElementById('bookingDate').value,customerName=document.getElementById('bookingName').value.trim(),phone=document.getElementById('bookingPhone').value.trim(),notes=document.getElementById('bookingNotes').value.trim();try{await fetch('/api/consultations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service,date,customerName,phone,notes})});}catch(_){}const msg=`*SERVICE BOOKING REQUEST - PROMISEEDEE INTERIOR DESIGN*\n*Service:* ${service}\n*Preferred date:* ${date}\n*Name:* ${customerName}\n*Phone:* ${phone}\n*Project details:* ${notes}`;window.open(`https://wa.me/2348107974034?text=${encodeURIComponent(msg)}`,'_blank');e.target.reset();closeServiceModal();}
     </script>
 </body>
 </html>
+
