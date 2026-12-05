@@ -6,15 +6,11 @@
     <title>Promiseedee Interior Design - Secure Admin Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        brand: { 500: '#ff6b00', 600: '#e65100' },
-                        charcoal: '#1a1a1a'
-                    },
+                    colors: { brand: { 50: '#fff7ed', 100: '#ffedd5', 500: '#f97316', 600: '#ea580c', 700: '#c2410c' }, charcoal: '#1a1a1a' },
                     fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
                 }
             }
@@ -26,423 +22,762 @@
     <!-- PASSWORD LOGIN SCREEN -->
     <div id="loginScreen" class="fixed inset-0 bg-charcoal z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl text-center space-y-6">
-            <div class="w-16 h-16 bg-brand-500 rounded-2xl flex items-center justify-center text-white text-3xl font-black mx-auto shadow-lg shadow-brand-500/30">
+            <div class="w-16 h-16 bg-brand-500 rounded-2xl flex items-center justify-center text-white text-3xl font-black mx-auto shadow-lg">
                 <i class="fa-solid fa-lock"></i>
             </div>
             <div>
-                <h2 class="text-2xl font-black text-charcoal">Admin Access Required</h2>
-                <p class="text-xs text-gray-500 mt-1">Please enter your 4-digit secure PIN to manage store catalog and view client orders.</p>
+                <h2 class="text-2xl font-black text-charcoal">Portal Access Required</h2>
+                <p class="text-xs text-gray-500 mt-1">Enter Admin PIN or Cashier PIN to proceed.</p>
             </div>
-
             <form onsubmit="verifyPin(event)" class="space-y-4">
-                <input type="password" id="adminPinInput" required maxlength="4" placeholder="Enter PIN (e.g. 2403)" 
-                       class="w-full text-center tracking-widest text-2xl font-bold bg-gray-50 border border-gray-300 rounded-xl p-3.5 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20">
-                <p id="loginError" class="text-xs text-red-500 hidden font-semibold">Incorrect PIN. Please try again.</p>
-                <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-brand-500/20">
-                    Unlock Dashboard
-                </button>
+                <input type="password" id="adminPinInput" required maxlength="4" placeholder="Enter PIN" 
+                       class="w-full text-center tracking-widest text-2xl font-bold bg-gray-50 border rounded-xl p-3.5 focus:outline-none focus:border-brand-500">
+                <p id="loginError" class="text-xs text-red-500 hidden font-semibold">Incorrect PIN.</p>
+                <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3.5 rounded-xl transition shadow-lg">Unlock Dashboard</button>
             </form>
-            <a href="/" class="text-xs text-gray-400 hover:text-charcoal block transition">&larr; Return to Website</a>
+            <a href="/" class="text-xs text-gray-400 hover:text-charcoal block">&larr; Return to Website</a>
         </div>
     </div>
 
     <!-- TOP BAR -->
     <header class="bg-charcoal text-white py-4 px-6 shadow-md flex justify-between items-center">
-        <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-brand-500 rounded-xl flex items-center justify-center font-black text-xl text-white">
-                P
-            </div>
+        <div class="flex items-center gap-3 cursor-pointer" onclick="window.location.href='/'">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=120&q=80" alt="Promiseedee Interior Design Logo" class="w-10 h-10 rounded-full object-cover shadow">
             <div>
                 <h1 class="font-bold text-lg leading-none">PROMISEEDEE INTERIOR</h1>
-                <span class="text-xs text-brand-500 font-semibold uppercase tracking-wider">Secure Client Management Portal</span>
+                <span id="portalRoleSubtitle" class="text-xs text-brand-500 font-semibold uppercase">Admin & In-Store Management Portal</span>
             </div>
         </div>
-        <div class="flex items-center gap-4">
-            <button onclick="fetchData()" class="bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-2 transition">
-                <i class="fa-solid fa-rotate"></i> Refresh Data
-            </button>
-            <button onclick="lockDashboard()" class="bg-white/10 hover:bg-white/20 text-gray-300 text-xs font-bold px-3 py-2 rounded-lg transition">
-                <i class="fa-solid fa-lock mr-1"></i> Lock
-            </button>
-        </div>
+        <button onclick="lockDashboard()" class="bg-white/10 hover:bg-white/20 text-gray-300 text-xs font-bold px-3 py-2 rounded-lg transition"><i class="fa-solid fa-lock mr-1"></i> Lock</button>
     </header>
 
-    <!-- MAIN DASHBOARD CONTENT -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 flex-1">
-
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 flex-1 w-full">
+        
         <!-- STATS CARDS -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex items-center justify-between">
+        <div id="statsSection" class="grid grid-cols-1 sm:grid-cols-4 gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border flex items-center justify-between">
                 <div>
-                    <p class="text-xs text-gray-500 uppercase font-bold">Total Catalog Products</p>
-                    <p id="statTotalProducts" class="text-3xl font-black text-charcoal mt-1">0</p>
+                    <span class="text-xs font-bold uppercase text-gray-400 tracking-wider">Total Products</span>
+                    <h3 id="statTotalProducts" class="text-3xl font-black text-charcoal mt-1">0</h3>
                 </div>
-                <div class="w-12 h-12 bg-orange-100 text-brand-500 rounded-2xl flex items-center justify-center text-2xl">
-                    <i class="fa-solid fa-boxes-stacked"></i>
-                </div>
+                <div class="w-12 h-12 bg-orange-50 text-brand-500 rounded-xl flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-boxes-stacked"></i></div>
             </div>
-
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex items-center justify-between">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border flex items-center justify-between">
                 <div>
-                    <p class="text-xs text-gray-500 uppercase font-bold">Total Orders Placed</p>
-                    <p id="statTotalOrders" class="text-3xl font-black text-charcoal mt-1">0</p>
+                    <span class="text-xs font-bold uppercase text-gray-400 tracking-wider">Online Orders</span>
+                    <h3 id="statOnlineOrders" class="text-3xl font-black text-charcoal mt-1">0</h3>
                 </div>
-                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                </div>
+                <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-bag-shopping"></i></div>
             </div>
-
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex items-center justify-between">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border flex items-center justify-between">
                 <div>
-                    <p class="text-xs text-gray-500 uppercase font-bold">Consultation Inquiries</p>
-                    <p id="statTotalConsultations" class="text-3xl font-black text-blue-600 mt-1">0</p>
+                    <span class="text-xs font-bold uppercase text-gray-400 tracking-wider">In-Store Orders</span>
+                    <h3 id="statInStoreOrders" class="text-3xl font-black text-charcoal mt-1">0</h3>
                 </div>
-                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-2xl">
-                    <i class="fa-solid fa-compass-drafting"></i>
+                <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-cash-register"></i></div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-bold uppercase text-gray-400 tracking-wider">Total Sales (₦)</span>
+                    <h3 id="statTotalSales" class="text-2xl font-black text-charcoal mt-1">₦0</h3>
                 </div>
+                <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-wallet"></i></div>
             </div>
         </div>
 
-<!-- SECTION: ADD NEW PRODUCT -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 space-y-4">
-            <h2 class="text-xl font-bold text-charcoal">Add New Product to Catalog</h2>
-            <form onsubmit="addNewProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                <input type="text" id="newProdName" required placeholder="Product Name" class="text-xs border border-gray-300 rounded-xl p-3 focus:border-brand-500">
-                <select id="newProdCategory" class="text-xs border border-gray-300 rounded-xl p-3 focus:border-brand-500">
-                    <option value="furniture">Furniture</option>
-                    <option value="lighting">Lighting</option>
-                    <option value="curtains">Curtains & Blinds</option>
-                    <option value="rugs">Rugs & Flooring</option>
-                    <option value="walldecor">Wall Decor</option>
-                    <option value="pop">POP Ceilings</option>
-                    <option value="paints">Promise Eedee Paints</option>
-                    <option value="bedding">Bedding</option>
-                    <option value="kitchenbath">Kitchen & Bath</option>
-                    <option value="affiliate">Smart Deals</option>
-                </select>
-                <input type="number" id="newProdPrice" required placeholder="Price (₦)" class="text-xs border border-gray-300 rounded-xl p-3 focus:border-brand-500">
-                <input type="text" id="newProdImg" required placeholder="Image URL (Unsplash link)" class="text-xs border border-gray-300 rounded-xl p-3 focus:border-brand-500">
-                <button type="submit" class="bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 rounded-xl transition text-xs shadow-md">
-                    <i class="fa-solid fa-plus mr-1"></i> Add Product
+        <!-- IN-STORE WALK-IN ORDER PANEL SECTION -->
+        <div class="bg-white rounded-2xl shadow-sm border p-6 space-y-6 border-brand-500/50">
+            <div class="flex justify-between items-center border-b pb-4">
+                <div>
+                    <h2 class="text-xl font-bold text-charcoal"><i class="fa-solid fa-cash-register text-brand-500 mr-2"></i> In-Store / Walk-In Order Panel</h2>
+                    <p class="text-xs text-gray-500">Record physical shop sales directly. Automatically updates main inventory.</p>
+                </div>
+            </div>
+            <form onsubmit="createInStoreOrder(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="text-xs font-bold text-gray-600">Customer Name *</label>
+                        <input type="text" id="walkInName" required placeholder="Walk-in Customer" class="w-full text-xs p-3 border rounded-xl mt-1">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-gray-600">Customer Phone Number</label>
+                        <input type="tel" id="walkInPhone" placeholder="Optional" class="w-full text-xs p-3 border rounded-xl mt-1">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-gray-600">Payment Method *</label>
+                        <select id="walkInPayment" class="w-full text-xs p-3 border rounded-xl mt-1">
+                            <option value="Cash">Cash</option>
+                            <option value="Transfer">Transfer</option>
+                            <option value="POS">POS</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="border rounded-2xl p-4 bg-gray-50 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h3 class="text-xs font-extrabold uppercase text-gray-600">Select Products & Quantities for Walk-In Sale</h3>
+                        <div class="relative w-full sm:w-64">
+                            <input type="text" id="walkInProductSearch" oninput="filterWalkInProductSelects()" placeholder="Search walk-in items..."
+                                   class="w-full bg-white border border-gray-200 rounded-xl py-1.5 pl-8 pr-3 text-xs focus:outline-none focus:border-brand-500">
+                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2 text-gray-400 text-xs"></i>
+                        </div>
+                    </div>
+                    <div id="walkInItemsList" class="space-y-2 max-h-48 overflow-y-auto"></div>
+                    <button type="button" onclick="addWalkInItemRow()" class="text-xs font-bold text-brand-600 hover:text-brand-700">+ Add Another Item</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+                    <div>
+                        <label class="text-xs font-bold text-gray-600">Order Status *</label>
+                        <select id="walkInStatus" class="w-full text-xs p-3 border rounded-xl mt-1 font-bold text-emerald-600">
+                            <option value="Paid">Paid</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-gray-600">Order Notes</label>
+                        <input type="text" id="walkInNotes" placeholder="Optional notes" class="w-full text-xs p-3 border rounded-xl mt-1">
+                    </div>
+                    <div class="text-right sm:pt-4">
+                        <button type="submit" class="bg-brand-500 hover:bg-brand-600 text-white font-bold px-6 py-3.5 rounded-xl text-xs transition shadow-lg w-full sm:w-auto">
+                            Complete Walk-In Order
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- ADD NEW PRODUCT FORM -->
+        <div id="addProductSection" class="bg-white rounded-2xl shadow-sm border p-6">
+            <h2 class="text-lg font-bold text-charcoal mb-4">Add New Item to Catalog & Inventory</h2>
+            <form onsubmit="addNewProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-center">
+                <input type="text" id="newProdName" required placeholder="Item Name *" class="text-xs p-3 border rounded-xl focus:outline-none focus:border-brand-500">
+<select id="newProdCategory" class="text-xs p-3 border rounded-xl focus:outline-none focus:border-brand-500"><option value="furniture">Furniture</option><option value="lighting">Lighting</option><option value="curtains">Curtains &amp; Blinds</option><option value="rugs">Rugs &amp; Flooring</option><option value="walldecor">Wall Decor</option><option value="pop">POP Ceilings</option><option value="paints">Promise Eedee Paints</option><option value="bedding">Bedding</option><option value="kitchenbath">Kitchen &amp; Bath</option><option value="affiliate">Smart Deals</option></select>
+                <input type="number" id="newProdPrice" required placeholder="Price (₦) *" class="text-xs p-3 border rounded-xl focus:outline-none focus:border-brand-500">
+                <input type="number" id="newProdStock" required placeholder="Available Stock *" value="10" class="text-xs p-3 border rounded-xl focus:outline-none focus:border-brand-500">
+                <div class="flex flex-col">
+                    <label class="text-[10px] font-bold text-gray-500 mb-1">Photos (Select 1+) *</label>
+                    <input type="file" id="newProdFiles" accept="image/*" multiple required class="text-xs file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700">
+                </div>
+                <button type="submit" id="addProductBtn" class="bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-md">
+                    <i class="fa-solid fa-plus"></i> Add Item
                 </button>
             </form>
         </div>
 
-        <!-- SECTION 1: EDIT PRODUCT PRICES & PHOTOS -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-            <div class="p-6 border-b border-gray-100 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-                <div>
-                    <h2 class="text-xl font-bold text-charcoal">Update Catalog (Prices & Photos)</h2>
-                    <p class="text-xs text-gray-500 mt-0.5">Edit prices or photo links directly below and click "Save Changes".</p>
+        <!-- FOLDABLE CATALOG INVENTORY TABLE & STOCK MANAGEMENT -->
+        <details id="catalogSection" class="bg-white rounded-2xl shadow-sm border p-6 space-y-4 group" open>
+            <summary class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 cursor-pointer list-none">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-orange-50 text-brand-500 flex items-center justify-center text-sm transition-transform group-open:rotate-90">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-charcoal">Catalog Inventory & Stock Management</h2>
                 </div>
-            </div>
-
-            <div class="overflow-x-auto">
+                <div class="relative w-full sm:w-72" onclick="event.stopPropagation()">
+                    <input type="text" id="adminSearchInput" oninput="renderProductsTable()" placeholder="Search catalog items..." 
+                           class="w-full bg-gray-50 border border-gray-200 rounded-xl py-2 pl-9 pr-4 text-xs focus:outline-none focus:border-brand-500">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-gray-400 text-xs"></i>
+                </div>
+            </summary>
+            <div class="overflow-x-auto pt-2">
                 <table class="w-full text-left text-xs text-gray-600">
-                    <thead class="bg-gray-50 text-gray-700 uppercase font-extrabold border-b border-gray-200">
+                    <thead class="bg-gray-50 text-gray-700 uppercase font-extrabold border-b">
                         <tr>
-                            <th class="py-3.5 px-4">Photo</th>
-                            <th class="py-3.5 px-4">Product Name</th>
-                            <th class="py-3.5 px-4">Category</th>
-                            <th class="py-3.5 px-4">Price (₦)</th>
-                            <th class="py-3.5 px-4">Image URL</th>
-                            <th class="py-3.5 px-4 text-center">Action</th>
+                            <th class="py-3 px-4">Photos (Remove / Add)</th>
+                            <th class="py-3 px-4">Name</th>
+                            <th class="py-3 px-4">Category</th>
+                            <th class="py-3 px-4">Price (₦)</th>
+                            <th class="py-3 px-4">Available Stock</th>
+                            <th class="py-3 px-4">Status</th>
+                            <th class="py-3 px-4 text-center">Actions</th>
                         </tr>
                     </thead>
-                    <tbody id="productsTableBody" class="divide-y divide-gray-100">
-                        <tr><td colspan="6" class="text-center py-8 text-gray-400">Loading catalog...</td></tr>
+                    <tbody id="productsTableBody" class="divide-y">
+                        <tr><td colspan="7" class="text-center py-8 text-gray-400">Loading inventory...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </details>
+
+        <!-- ONLINE ORDERS SECTION WITH TIMELINE FILTERS -->
+        <div id="onlineOrdersSection" class="bg-white rounded-2xl shadow-sm border p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-charcoal">Online Customer Orders & Verification</h2>
+                    <p class="text-xs text-gray-500">Filter online transactions by timeline.</p>
+                </div>
+                <!-- Online Orders Timeline Filter Dropdowns -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <select id="filterOnlineYear" onchange="filterOnlineOrders()" class="text-xs border rounded-xl p-2.5 bg-gray-50 font-bold">
+                        <option value="all">All Years</option>
+                    </select>
+                    <select id="filterOnlineMonth" onchange="filterOnlineOrders()" class="text-xs border rounded-xl p-2.5 bg-gray-50 font-bold">
+                        <option value="all">All Months</option>
+                    </select>
+                    <select id="filterOnlineDay" onchange="filterOnlineOrders()" class="text-xs border rounded-xl p-2.5 bg-gray-50 font-bold">
+                        <option value="all">All Days</option>
+                    </select>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs text-gray-600">
+                    <thead class="bg-gray-50 text-gray-700 uppercase font-extrabold border-b">
+                        <tr>
+                            <th class="py-3 px-4">Order ID</th>
+                            <th class="py-3 px-4">Date</th>
+                            <th class="py-3 px-4">Customer & Phone</th>
+                            <th class="py-3 px-4">Delivery Address</th>
+                            <th class="py-3 px-4">Items</th>
+                            <th class="py-3 px-4">Total</th>
+                            <th class="py-3 px-4">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody" class="divide-y">
+                        <tr><td colspan="7" class="text-center py-8 text-gray-400">No online orders yet.</td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
-        <!-- SECTION 2: ORDERS TABLE -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-            <div class="p-6 border-b border-gray-100 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+        <!-- IN-STORE ORDERS HISTORY WITH FILTERS -->
+        <div id="inStoreHistorySection" class="bg-white rounded-2xl shadow-sm border p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h2 class="text-xl font-bold text-charcoal">Product Orders</h2>
-                    <p class="text-xs text-gray-500 mt-0.5">Orders submitted by clients through the website shopping cart.</p>
+                    <h2 class="text-xl font-bold text-charcoal">In-Store Walk-In Order History</h2>
+                    <p class="text-xs text-gray-500">Filter past transactions by timeline.</p>
                 </div>
-                <button onclick="exportToCSV('orders')" class="bg-gray-100 hover:bg-gray-200 text-charcoal text-xs font-bold px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
-                    <i class="fa-solid fa-file-excel text-emerald-600"></i> Export Orders to CSV
-                </button>
+                <!-- Timeline Filter Dropdowns -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <select id="filterYear" onchange="filterInStoreOrders()" class="text-xs border rounded-xl p-2.5 bg-gray-50 font-bold">
+                        <option value="all">All Years</option>
+                    </select>
+                    <select id="filterMonth" onchange="filterInStoreOrders()" class="text-xs border rounded-xl p-2.5 bg-gray-50 font-bold">
+                        <option value="all">All Months</option>
+                    </select>
+                    <select id="filterDay" onchange="filterInStoreOrders()" class="text-xs border rounded-xl p-2.5 bg-gray-50 font-bold">
+                        <option value="all">All Days</option>
+                    </select>
+                </div>
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs text-gray-600">
-                    <thead class="bg-gray-50 text-gray-700 uppercase font-extrabold border-b border-gray-200">
+                    <thead class="bg-gray-50 text-gray-700 uppercase font-extrabold border-b">
                         <tr>
-                            <th class="py-3.5 px-4">Order ID</th>
-                            <th class="py-3.5 px-4">Date</th>
-                            <th class="py-3.5 px-4">Customer Name</th>
-                            <th class="py-3.5 px-4">Delivery Address</th>
-                            <th class="py-3.5 px-4">Items Ordered</th>
-                            <th class="py-3.5 px-4">Total Amount</th>
+                            <th class="py-3 px-4">Walk-In ID</th>
+                            <th class="py-3 px-4">Date</th>
+                            <th class="py-3 px-4">Customer</th>
+                            <th class="py-3 px-4">Payment Method</th>
+                            <th class="py-3 px-4">Items Sold</th>
+                            <th class="py-3 px-4">Total Amount</th>
+                            <th class="py-3 px-4">Status</th>
                         </tr>
                     </thead>
-                    <tbody id="ordersTableBody" class="divide-y divide-gray-100">
-                        <tr><td colspan="6" class="text-center py-8 text-gray-400">Loading orders...</td></tr>
+                    <tbody id="inStoreOrdersTableBody" class="divide-y">
+                        <tr><td colspan="7" class="text-center py-8 text-gray-400">No walk-in orders recorded yet.</td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
-        <!-- SECTION 3: CONSULTATIONS TABLE -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-            <div class="p-6 border-b border-gray-100 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-                <div>
-                    <h2 class="text-xl font-bold text-charcoal">Interior Consultations</h2>
-                    <p class="text-xs text-gray-500 mt-0.5">Service and design inquiry bookings submitted by clients.</p>
-                </div>
-                <button onclick="exportToCSV('consultations')" class="bg-gray-100 hover:bg-gray-200 text-charcoal text-xs font-bold px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
-                    <i class="fa-solid fa-file-excel text-emerald-600"></i> Export Consultations to CSV
-                </button>
-            </div>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs text-gray-600">
-                    <thead class="bg-gray-50 text-gray-700 uppercase font-extrabold border-b border-gray-200">
-                        <tr>
-                            <th class="py-3.5 px-4">Booking ID</th>
-                            <th class="py-3.5 px-4">Date</th>
-                            <th class="py-3.5 px-4">Service Type</th>
-                            <th class="py-3.5 px-4">Client Name</th>
-                            <th class="py-3.5 px-4">Contact (Phone / Email)</th>
-                            <th class="py-3.5 px-4">Location & Details</th>
-                        </tr>
-                    </thead>
-                    <tbody id="consultationsTableBody" class="divide-y divide-gray-100">
-                        <tr><td colspan="6" class="text-center py-8 text-gray-400">Loading bookings...</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
     </main>
 
     <script>
-        const ADMIN_PIN = "2403"; 
-
-        let adminData = { products: [], orders: [], consultations: [] };
+        const SUPER_PIN = "5831";
+        const CASHIER_PIN = "5555";
+        let adminData = { products: [], orders: [], inStoreOrders: [], consultations: [] };
+        let filteredInStoreOrdersCache = [];
+        let filteredOnlineOrdersCache = [];
 
         function verifyPin(e) {
             e.preventDefault();
-            const enteredPin = document.getElementById('adminPinInput').value;
-            const errorMsg = document.getElementById('loginError');
+            const inputVal = document.getElementById('adminPinInput').value;
 
-            if (enteredPin === ADMIN_PIN) {
+            if (inputVal === SUPER_PIN) {
+                sessionStorage.setItem('akistel_auth', 'true');
+                sessionStorage.setItem('akistel_role', 'admin');
                 document.getElementById('loginScreen').classList.add('hidden');
-                sessionStorage.setItem('promiseedee_authenticated', 'true');
+                fetchData();
+            } else if (inputVal === CASHIER_PIN) {
+                sessionStorage.setItem('akistel_auth', 'true');
+                sessionStorage.setItem('akistel_role', 'cashier');
+                document.getElementById('loginScreen').classList.add('hidden');
+                applyCashierView();
                 fetchData();
             } else {
-                errorMsg.classList.remove('hidden');
-                document.getElementById('adminPinInput').value = '';
+                document.getElementById('loginError').classList.remove('hidden');
             }
         }
 
         function lockDashboard() {
-            sessionStorage.removeItem('promiseedee_authenticated');
-            document.getElementById('loginScreen').classList.remove('hidden');
-            document.getElementById('adminPinInput').value = '';
+            sessionStorage.removeItem('akistel_auth');
+            sessionStorage.removeItem('akistel_role');
+            location.reload();
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            if (sessionStorage.getItem('promiseedee_authenticated') === 'true') {
+            if (sessionStorage.getItem('akistel_auth') === 'true') {
                 document.getElementById('loginScreen').classList.add('hidden');
+                if (sessionStorage.getItem('akistel_role') === 'cashier') {
+                    applyCashierView();
+                }
                 fetchData();
             }
         });
 
-        async function fetchData() {
-            try {
-                const response = await fetch('/api/admin/data');
-                const data = await response.json();
-                if (data.success) {
-                    adminData = data;
-                    renderStats();
-                    renderProductsTable();
-                    renderOrders();
-                    renderConsultations();
-                }
-            } catch (err) {
-                console.error('Failed to fetch admin data:', err);
-            }
+        function applyCashierView() {
+            document.getElementById('portalRoleSubtitle').innerText = "Cashier Walk-In Portal";
+            document.getElementById('statsSection').style.display = 'none';
+            document.getElementById('addProductSection').style.display = 'none';
+            document.getElementById('catalogSection').style.display = 'none';
+            document.getElementById('onlineOrdersSection').style.display = 'none';
         }
 
-        function renderStats() {
-            document.getElementById('statTotalProducts').innerText = adminData.products.length;
-            document.getElementById('statTotalOrders').innerText = adminData.orders.length;
-            document.getElementById('statTotalConsultations').innerText = adminData.consultations.length;
+        async function fetchData() {
+            try {
+                const res = await fetch('/api/admin/data');
+                const data = await res.json();
+                if (data.success) {
+                    adminData = data;
+                    const role = sessionStorage.getItem('akistel_role');
+
+                    if (role !== 'cashier') {
+                        document.getElementById('statTotalProducts').innerText = adminData.products.length;
+                        document.getElementById('statOnlineOrders').innerText = adminData.orders.length;
+                        document.getElementById('statInStoreOrders').innerText = adminData.inStoreOrders.length;
+                        document.getElementById('statTotalSales').innerText = '₦' + adminData.totalRevenue.toLocaleString();
+                        renderProductsTable();
+                        renderOrdersTable();
+                        renderInStoreOrdersTable();
+                    } else {
+                        renderInStoreOrdersTable();
+                    }
+                    initWalkInItemRow();
+                }
+            } catch (err) {
+                console.error("Error fetching admin data", err);
+            }
         }
 
         function renderProductsTable() {
             const tbody = document.getElementById('productsTableBody');
-            if (!adminData.products || adminData.products.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-gray-400">No products in database.</td></tr>`;
+            const searchVal = document.getElementById('adminSearchInput').value.toLowerCase().trim();
+            const filtered = adminData.products.filter(p => p.name.toLowerCase().includes(searchVal) || p.category.toLowerCase().includes(searchVal));
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-gray-400">No items found.</td></tr>`;
                 return;
             }
 
-tbody.innerHTML = adminData.products.map(p => `
-                <tr class="hover:bg-gray-50 transition">
-                    <td class="py-3 px-4">
-                        <img src="${p.img}" alt="${p.name}" class="w-12 h-12 object-cover rounded-lg border border-gray-200">
-                    </td>
-                    <td class="py-3 px-4 font-bold text-charcoal">${p.name}</td>
-                    <td class="py-3 px-4 uppercase text-[10px] font-extrabold text-brand-600">${p.category}</td>
-                    <td class="py-3 px-4">
-                        <input type="number" id="price-${p.id}" value="${p.price}" class="w-28 text-xs border border-gray-300 rounded-lg p-2 font-bold focus:border-brand-500">
-                    </td>
-                    <td class="py-3 px-4">
-                        <input type="text" id="img-${p.id}" value="${p.img}" class="w-full text-xs border border-gray-300 rounded-lg p-2 text-gray-600 focus:border-brand-500">
-                    </td>
-                    <td class="py-3 px-4 text-center space-x-1">
-                        <button onclick="updateProduct('${p.id}')" class="bg-brand-500 hover:bg-brand-600 text-white font-bold px-3 py-1.5 rounded-lg transition text-xs shadow-sm">
-                            Save
+            tbody.innerHTML = filtered.map(p => {
+                const isOut = p.stock <= 0;
+                const images = p.images && p.images.length > 0 ? p.images : (p.img ? [p.img] : []);
+                
+                const thumbsHtml = images.map((imgSrc, imgIndex) => `
+                    <div class="relative group/thumb inline-block">
+                        <img src="${imgSrc}" class="w-10 h-10 object-cover rounded-lg border shadow-sm">
+                        <button type="button" onclick="removeProductImage('${p.id}', ${imgIndex})" 
+                                class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-red-600 text-white rounded-full text-[9px] flex items-center justify-center font-black shadow hover:scale-110 transition" title="Remove this image">
+                            &times;
                         </button>
-                        <button onclick="deleteProduct('${p.id}')" class="bg-red-500 hover:bg-red-600 text-white font-bold px-2.5 py-1.5 rounded-lg transition text-xs shadow-sm" title="Delete Product">
-                            <i class="fa-solid fa-trash-can"></i>
-                        </button>
+                    </div>
+                `).join('');
+
+                return `
+                    <tr class="hover:bg-gray-50">
+                        <td class="py-3 px-4">
+                            <div class="flex items-center gap-1.5 flex-wrap max-w-[160px] mb-2">
+                                ${thumbsHtml || '<span class="text-gray-400 text-[10px]">No image</span>'}
+                            </div>
+                            <input type="file" id="edit-files-${p.id}" accept="image/*" multiple class="text-[10px] file:py-1 file:px-2 file:rounded file:border-0 file:bg-gray-100 cursor-pointer">
+                        </td>
+                        <td class="py-3 px-4 font-bold text-charcoal">${p.name}</td>
+                        <td class="py-3 px-4 uppercase text-[10px] font-extrabold text-brand-600">${p.category}</td>
+                        <td class="py-3 px-4"><input type="number" id="price-${p.id}" value="${p.price}" class="w-24 text-xs border rounded-lg p-2 font-bold"></td>
+                        <td class="py-3 px-4"><input type="number" id="stock-${p.id}" value="${p.stock}" class="w-20 text-xs border rounded-lg p-2 font-bold"></td>
+                        <td class="py-3 px-4 font-bold ${isOut ? 'text-red-600' : 'text-emerald-600'}">${isOut ? 'OUT OF STOCK' : p.stock + ' in stock'}</td>
+                        <td class="py-3 px-4 text-center space-x-2">
+                            <button onclick="updateProduct('${p.id}')" class="bg-brand-500 hover:bg-brand-600 text-white font-bold px-3 py-1.5 rounded-lg text-xs">Save</button>
+                            <button onclick="deleteProduct('${p.id}')" class="bg-red-500 hover:bg-red-600 text-white font-bold px-3 py-1.5 rounded-lg text-xs"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function removeProductImage(productId, imageIndex) {
+            if (!confirm('Are you sure you want to remove this photo?')) return;
+            try {
+                const res = await fetch(`/api/products/${productId}/image`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ imageIndex })
+                });
+                const result = await res.json();
+                if (result.success) {
+                    fetchData();
+                } else {
+                    alert(result.message || 'Failed to remove image.');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Server error while removing image.');
+            }
+        }
+
+        function renderOrdersTable() {
+            const orders = adminData.orders || [];
+            if (orders.length === 0) {
+                document.getElementById('ordersTableBody').innerHTML = `<tr><td colspan="7" class="text-center py-8 text-gray-400">No online orders recorded yet.</td></tr>`;
+                return;
+            }
+            populateOnlineFilterDropdowns(orders);
+            filterOnlineOrders();
+        }
+
+        function populateOnlineFilterDropdowns(orders) {
+            const years = [...new Set(orders.map(o => new Date(o.createdAt).getFullYear()))].sort((a,b) => b - a);
+            const months = [
+                {val: 0, name: 'January'}, {val: 1, name: 'February'}, {val: 2, name: 'March'}, 
+                {val: 3, name: 'April'}, {val: 4, name: 'May'}, {val: 5, name: 'June'}, 
+                {val: 6, name: 'July'}, {val: 7, name: 'August'}, {val: 8, name: 'September'}, 
+                {val: 9, name: 'October'}, {val: 10, name: 'November'}, {val: 11, name: 'December'}
+            ];
+
+            const yearSelect = document.getElementById('filterOnlineYear');
+            const currentYearVal = yearSelect.value;
+            yearSelect.innerHTML = `<option value="all">All Years</option>` + years.map(y => `<option value="${y}" ${y == currentYearVal ? 'selected' : ''}>${y}</option>`).join('');
+
+            const monthSelect = document.getElementById('filterOnlineMonth');
+            const currentMonthVal = monthSelect.value;
+            monthSelect.innerHTML = `<option value="all">All Months</option>` + months.map(m => `<option value="${m.val}" ${m.val == currentMonthVal ? 'selected' : ''}>${m.name}</option>`).join('');
+
+            const daySelect = document.getElementById('filterOnlineDay');
+            const currentDayVal = daySelect.value;
+            let daysHtml = `<option value="all">All Days</option>`;
+            for (let d = 1; d <= 31; d++) {
+                daysHtml += `<option value="${d}" ${d == currentDayVal ? 'selected' : ''}>Day ${d}</option>`;
+            }
+            daySelect.innerHTML = daysHtml;
+        }
+
+        function filterOnlineOrders() {
+            const orders = adminData.orders || [];
+            const selectedYear = document.getElementById('filterOnlineYear').value;
+            const selectedMonth = document.getElementById('filterOnlineMonth').value;
+            const selectedDay = document.getElementById('filterOnlineDay').value;
+
+            filteredOnlineOrdersCache = orders.filter(o => {
+                const date = new Date(o.createdAt);
+                const yMatch = selectedYear === 'all' || date.getFullYear() == selectedYear;
+                const mMatch = selectedMonth === 'all' || date.getMonth() == selectedMonth;
+                const dMatch = selectedDay === 'all' || date.getDate() == selectedDay;
+                return yMatch && mMatch && dMatch;
+            });
+
+            const tbody = document.getElementById('ordersTableBody');
+            if (filteredOnlineOrdersCache.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-gray-400">No online orders found for this selection.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filteredOnlineOrdersCache.map(o => `
+                <tr class="hover:bg-gray-50">
+                    <td class="py-3 px-4 font-bold text-brand-600">${o.id}</td>
+                    <td class="py-3 px-4">${new Date(o.createdAt).toLocaleString()}</td>
+                    <td class="py-3 px-4 font-bold">${o.customerName}<br><span class="text-[10px] text-gray-500 font-normal">${o.phone}</span></td>
+                    <td class="py-3 px-4">${o.address}, ${o.city}</td>
+                    <td class="py-3 px-4">${o.items.map(i => `${i.name} (x${i.qty})`).join(', ')}</td>
+                    <td class="py-3 px-4 font-black">₦${o.totalAmount.toLocaleString()}</td>
+                    <td class="py-3 px-4">
+                        <select onchange="updateOrderStatus('${o.id}', this.value)" class="text-xs font-bold border rounded p-1.5 bg-gray-50">
+                            <option value="Pending Verification" ${o.status === 'Pending Verification' ? 'selected' : ''}>Pending Verification</option>
+                            <option value="Payment Confirmed / Paid" ${o.status === 'Payment Confirmed / Paid' ? 'selected' : ''}>Payment Confirmed / Paid</option>
+                            <option value="Completed" ${o.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                        </select>
                     </td>
                 </tr>
             `).join('');
         }
 
-        async function updateProduct(id) {
-            const newPrice = document.getElementById(`price-${id}`).value;
-            const newImg = document.getElementById(`img-${id}`).value;
+        function renderInStoreOrdersTable() {
+            const orders = adminData.inStoreOrders || [];
+            if (orders.length === 0) {
+                document.getElementById('inStoreOrdersTableBody').innerHTML = `<tr><td colspan="7" class="text-center py-8 text-gray-400">No walk-in orders recorded yet.</td></tr>`;
+                return;
+            }
+            populateInStoreFilterDropdowns(orders);
+            filterInStoreOrders();
+        }
+
+        function populateInStoreFilterDropdowns(orders) {
+            const years = [...new Set(orders.map(o => new Date(o.createdAt).getFullYear()))].sort((a,b) => b - a);
+            const months = [
+                {val: 0, name: 'January'}, {val: 1, name: 'February'}, {val: 2, name: 'March'}, 
+                {val: 3, name: 'April'}, {val: 4, name: 'May'}, {val: 5, name: 'June'}, 
+                {val: 6, name: 'July'}, {val: 7, name: 'August'}, {val: 8, name: 'September'}, 
+                {val: 9, name: 'October'}, {val: 10, name: 'November'}, {val: 11, name: 'December'}
+            ];
+
+            const yearSelect = document.getElementById('filterYear');
+            const currentYearVal = yearSelect.value;
+            yearSelect.innerHTML = `<option value="all">All Years</option>` + years.map(y => `<option value="${y}" ${y == currentYearVal ? 'selected' : ''}>${y}</option>`).join('');
+
+            const monthSelect = document.getElementById('filterMonth');
+            const currentMonthVal = monthSelect.value;
+            monthSelect.innerHTML = `<option value="all">All Months</option>` + months.map(m => `<option value="${m.val}" ${m.val == currentMonthVal ? 'selected' : ''}>${m.name}</option>`).join('');
+
+            const daySelect = document.getElementById('filterDay');
+            const currentDayVal = daySelect.value;
+            let daysHtml = `<option value="all">All Days</option>`;
+            for (let d = 1; d <= 31; d++) {
+                daysHtml += `<option value="${d}" ${d == currentDayVal ? 'selected' : ''}>Day ${d}</option>`;
+            }
+            daySelect.innerHTML = daysHtml;
+        }
+
+        function filterInStoreOrders() {
+            const orders = adminData.inStoreOrders || [];
+            const selectedYear = document.getElementById('filterYear').value;
+            const selectedMonth = document.getElementById('filterMonth').value;
+            const selectedDay = document.getElementById('filterDay').value;
+
+            filteredInStoreOrdersCache = orders.filter(o => {
+                const date = new Date(o.createdAt);
+                const yMatch = selectedYear === 'all' || date.getFullYear() == selectedYear;
+                const mMatch = selectedMonth === 'all' || date.getMonth() == selectedMonth;
+                const dMatch = selectedDay === 'all' || date.getDate() == selectedDay;
+                return yMatch && mMatch && dMatch;
+            });
+
+            const tbody = document.getElementById('inStoreOrdersTableBody');
+            if (filteredInStoreOrdersCache.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-gray-400">No walk-in orders found for this selection.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filteredInStoreOrdersCache.map(o => `
+                <tr class="hover:bg-gray-50">
+                    <td class="py-3 px-4 font-bold text-blue-600">${o.id}</td>
+                    <td class="py-3 px-4">${new Date(o.createdAt).toLocaleString()}</td>
+                    <td class="py-3 px-4 font-bold">${o.customerName}</td>
+                    <td class="py-3 px-4 uppercase text-[10px] font-extrabold text-blue-700">${o.paymentMethod}</td>
+                    <td class="py-3 px-4">${o.items.map(i => `${i.name} (x${i.qty})`).join(', ')}</td>
+                    <td class="py-3 px-4 font-black">₦${o.totalAmount.toLocaleString()}</td>
+                    <td class="py-3 px-4 font-bold text-emerald-600">${o.status}</td>
+                </tr>
+            `).join('');
+        }
+
+        function buildWalkInProductOptions(selectedId = '') {
+            const query = (document.getElementById('walkInProductSearch')?.value || '').toLowerCase().trim();
+            const matches = adminData.products.filter(p =>
+                p.name.toLowerCase().includes(query) ||
+                (p.category && p.category.toLowerCase().includes(query)) ||
+                String(p.id) === String(selectedId)
+            );
+
+            if (matches.length === 0) {
+                return `<option value="" disabled selected>No matching products</option>`;
+            }
+
+            return matches.map(p => {
+                const isSelected = String(p.id) === String(selectedId) ? 'selected' : '';
+                return `<option value="${p.id}" data-price="${p.price}" data-stock="${p.stock}" ${isSelected}>${p.name} (₦${p.price.toLocaleString()} - Stock: ${p.stock})</option>`;
+            }).join('');
+        }
+
+        function filterWalkInProductSelects() {
+            document.querySelectorAll('.walk-in-row .walk-in-product').forEach(select => {
+                const currentVal = select.value;
+                select.innerHTML = buildWalkInProductOptions(currentVal);
+            });
+        }
+
+        function initWalkInItemRow() {
+            const container = document.getElementById('walkInItemsList');
+            container.innerHTML = `
+                <div class="flex items-center gap-2 walk-in-row">
+                    <select class="flex-1 text-xs p-2.5 border rounded-xl walk-in-product">
+                        ${buildWalkInProductOptions()}
+                    </select>
+                    <input type="number" min="1" value="1" class="w-20 text-xs p-2.5 border rounded-xl walk-in-qty">
+                    <button type="button" onclick="this.parentElement.remove()" class="text-red-500 px-2"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            `;
+        }
+
+        function addWalkInItemRow() {
+            const container = document.getElementById('walkInItemsList');
+            const row = document.createElement('div');
+            row.className = "flex items-center gap-2 walk-in-row mt-2";
+            row.innerHTML = `
+                <select class="flex-1 text-xs p-2.5 border rounded-xl walk-in-product">
+                    ${buildWalkInProductOptions()}
+                </select>
+                <input type="number" min="1" value="1" class="w-20 text-xs p-2.5 border rounded-xl walk-in-qty">
+                <button type="button" onclick="this.parentElement.remove()" class="text-red-500 px-2"><i class="fa-solid fa-xmark"></i></button>
+            `;
+            container.appendChild(row);
+        }
+
+        async function createInStoreOrder(e) {
+            e.preventDefault();
+            const customerName = document.getElementById('walkInName').value.trim();
+            const phone = document.getElementById('walkInPhone').value.trim();
+            const paymentMethod = document.getElementById('walkInPayment').value;
+            const status = document.getElementById('walkInStatus').value;
+            const notes = document.getElementById('walkInNotes').value.trim();
+
+            const rows = document.querySelectorAll('.walk-in-row');
+            let items = [];
+            let totalAmount = 0;
+
+            for (const r of rows) {
+                const select = r.querySelector('.walk-in-product');
+                const qtyInput = r.querySelector('.walk-in-qty');
+                const prodId = select.value;
+                const qty = Number(qtyInput.value);
+                const option = select.selectedOptions[0];
+
+                if (!prodId || !option || option.disabled) {
+                    continue;
+                }
+
+                const price = Number(option.getAttribute('data-price'));
+                const stock = Number(option.getAttribute('data-stock'));
+                const name = option.text.split(' (')[0];
+
+                if (qty > stock) {
+                    alert(`Not enough stock for ${name}. Available: ${stock}`);
+                    return;
+                }
+
+                items.push({ id: prodId, name, price, qty, img: '' });
+                totalAmount += price * qty;
+            }
+
+            if (items.length === 0) {
+                alert('Please select at least one valid product for the walk-in order.');
+                return;
+            }
 
             try {
-                const response = await fetch(`/api/products/${id}`, {
-                    method: 'PUT',
+                const res = await fetch('/api/in-store-orders', {
+                    method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ price: newPrice, img: newImg })
+                    body: JSON.stringify({ customerName, phone, items, totalAmount, paymentMethod, status, notes })
                 });
-
-                const result = await response.json();
+                const result = await res.json();
                 if (result.success) {
-                    alert('Product updated successfully!');
+                    alert('Walk-in order created successfully! Inventory updated.');
+                    document.getElementById('walkInName').value = '';
+                    document.getElementById('walkInPhone').value = '';
+                    document.getElementById('walkInNotes').value = '';
                     fetchData();
                 } else {
-                    alert('Failed to update product: ' + result.message);
+                    alert(result.message);
                 }
             } catch (err) {
-                console.error('Error updating product:', err);
-                alert('Error updating product.');
+                console.error(err);
+                alert('Error creating walk-in order.');
             }
-        }
-
-        function renderOrders() {
-            const tbody = document.getElementById('ordersTableBody');
-            if (!adminData.orders || adminData.orders.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-gray-400">No product orders recorded yet.</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = adminData.orders.map(o => {
-                const date = new Date(o.createdAt).toLocaleDateString() + ' ' + new Date(o.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                const itemList = (o.items || []).map(i => `${i.name} (x${i.qty})`).join(', ');
-                return `
-                    <tr class="hover:bg-gray-50 transition">
-                        <td class="py-3.5 px-4 font-mono font-bold text-brand-600">${o.id}</td>
-                        <td class="py-3.5 px-4 text-gray-500">${date}</td>
-                        <td class="py-3.5 px-4 font-bold text-charcoal">${o.customerName}</td>
-                        <td class="py-3.5 px-4">${o.address}</td>
-                        <td class="py-3.5 px-4 max-w-xs truncate" title="${itemList}">${itemList}</td>
-                        <td class="py-3.5 px-4 font-black text-charcoal">₦${(o.totalAmount || 0).toLocaleString()}</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function renderConsultations() {
-            const tbody = document.getElementById('consultationsTableBody');
-            if (!adminData.consultations || adminData.consultations.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-gray-400">No consultation inquiries recorded yet.</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = adminData.consultations.map(c => {
-                const date = new Date(c.createdAt).toLocaleDateString() + ' ' + new Date(c.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                return `
-                    <tr class="hover:bg-gray-50 transition">
-                        <td class="py-3.5 px-4 font-mono font-bold text-blue-600">${c.id}</td>
-                        <td class="py-3.5 px-4 text-gray-500">${date}</td>
-                        <td class="py-3.5 px-4 font-semibold text-charcoal">${c.serviceType}</td>
-                        <td class="py-3.5 px-4 font-bold text-charcoal">${c.name}</td>
-                        <td class="py-3.5 px-4 font-mono text-gray-600">${c.phone || '-'} / ${c.email || '-'}</td>
-                        <td class="py-3.5 px-4 max-w-xs truncate" title="${c.location}: ${c.details || '-'}"><b>${c.location}</b>: ${c.details || '-'}</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function exportToCSV(type) {
-            let csvContent = "data:text/csv;charset=utf-8,";
-            if (type === 'orders') {
-                csvContent += "Order ID,Date,Customer Name,Address,Total Amount\n";
-                adminData.orders.forEach(o => {
-                    csvContent += `"${o.id}","${o.createdAt}","${o.customerName}","${o.address}",${o.totalAmount}\n`;
-                });
-            } else {
-                csvContent += "Booking ID,Date,Service Type,Client Name,Phone,Email,Location,Details\n";
-                adminData.consultations.forEach(c => {
-                    csvContent += `"${c.id}","${c.createdAt}","${c.serviceType}","${c.name}","${c.phone}","${c.email}","${c.location}","${c.details}"\n`;
-                });
-            }
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", `promiseedee_${type}_export.csv`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
         }
 
         async function addNewProduct(e) {
             e.preventDefault();
-            const name = document.getElementById('newProdName').value.trim();
-            const category = document.getElementById('newProdCategory').value;
-            const price = document.getElementById('newProdPrice').value;
-            const img = document.getElementById('newProdImg').value.trim();
+            const btn = document.getElementById('addProductBtn');
+            btn.innerText = 'Adding...';
+            btn.disabled = true;
+
+            const formData = new FormData();
+            formData.append('name', document.getElementById('newProdName').value.trim());
+            formData.append('category', document.getElementById('newProdCategory').value);
+            formData.append('price', document.getElementById('newProdPrice').value);
+            formData.append('stock', document.getElementById('newProdStock').value);
+            
+            const fileInput = document.getElementById('newProdFiles');
+            for (let i = 0; i < fileInput.files.length; i++) {
+                formData.append('imageFiles', fileInput.files[i]);
+            }
 
             try {
-                const response = await fetch('/api/products', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name, category, price, img })
-                });
-
-                const result = await response.json();
+                const res = await fetch('/api/products', { method: 'POST', body: formData });
+                const result = await res.json();
                 if (result.success) {
-                    alert('New product added successfully!');
+                    alert('New item added successfully!');
                     document.getElementById('newProdName').value = '';
                     document.getElementById('newProdPrice').value = '';
-                    document.getElementById('newProdImg').value = '';
-                    fetchData(); // Refresh table and count
+                    document.getElementById('newProdStock').value = '10';
+                    document.getElementById('newProdFiles').value = '';
+                    fetchData();
                 } else {
-                    alert('Error adding product: ' + result.message);
+                    alert(result.message || 'Failed to add item.');
                 }
             } catch (err) {
-                console.error('Error adding product:', err);
-                alert('Server connection error.');
+                console.error(err);
+                alert('Server error while adding product.');
+            } finally {
+                btn.innerText = 'Add Item';
+                btn.disabled = false;
+            }
+        }
+
+        async function updateProduct(id) {
+            const formData = new FormData();
+            formData.append('price', document.getElementById(`price-${id}`).value);
+            formData.append('stock', document.getElementById(`stock-${id}`).value);
+
+            const fileInput = document.getElementById(`edit-files-${id}`);
+            if (fileInput && fileInput.files.length > 0) {
+                for (let i = 0; i < fileInput.files.length; i++) {
+                    formData.append('imageFiles', fileInput.files[i]);
+                }
+            }
+
+            try {
+                const res = await fetch(`/api/products/${id}`, { method: 'PUT', body: formData });
+                const result = await res.json();
+                if (result.success) {
+                    alert('Product updated successfully!');
+                    fetchData();
+                } else {
+                    alert(result.message || 'Failed to update product.');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Error updating product.');
             }
         }
 
         async function deleteProduct(id) {
-            if (!confirm('Are you sure you want to delete this product from the store?')) {
-                return;
-            }
-
+            if (!confirm('Are you sure you want to delete this item?')) return;
             try {
-                const response = await fetch(`/api/products/${id}`, {
-                    method: 'DELETE'
-                });
-
-                const result = await response.json();
+                const res = await fetch(`/api/products/${id}`, { method: 'DELETE' });
+                const result = await res.json();
                 if (result.success) {
-                    alert('Product deleted successfully!');
-                    fetchData(); // Refresh the table and website catalog
+                    alert('Item deleted successfully!');
+                    fetchData();
                 } else {
-                    alert('Failed to delete product: ' + result.message);
+                    alert('Failed to delete item.');
                 }
             } catch (err) {
-                console.error('Error deleting product:', err);
-                alert('Server connection error.');
+                console.error(err);
+                alert('Error deleting product.');
+            }
+        }
+
+        async function updateOrderStatus(orderId, status) {
+            try {
+                await fetch(`/api/orders/${orderId}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status })
+                });
+                fetchData();
+            } catch (err) {
+                console.error(err);
             }
         }
     </script>
